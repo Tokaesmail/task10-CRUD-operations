@@ -1,0 +1,68 @@
+::selection{
+    background-color: #fec260;
+}
+body{
+    font-family: "PT Sans Caption", sans-serif;
+    background-color: #f7ecde;
+}
+/*^ start header */
+.dotted-line {
+    border: none;
+    border-top: 3px dotted black;
+    width: 90%;
+    margin-inline: auto;
+    margin-top: 50px;
+}
+h1 {
+    font-size: 50px;
+    font-family: "Pacifico", cursive;
+    display: inline-block;
+    background: linear-gradient(to top, #fec260 50%, transparent 10%);
+    background-size: 100% 125%;
+    background-position: top;
+    color: #352e28;
+    transition: background-position 0.6s ease, color 0.6s ease;
+}
+
+h1:hover {
+    background-position: bottom;
+    color: #000;
+    text-decoration: none;
+}
+
+h2{
+    font-family: "Righteous", sans-serif;
+}
+
+/*^ end header */
+
+/*^ start form */
+.header{
+    background-image: linear-gradient(to right, #3ca55c, #f0dd03);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    font-size: 24px;
+    font-weight: bolder;
+}
+
+.form-control.is-invalid{
+    color: red !important;
+    border-color: red !important;
+}
+
+.form-control.is-valid{
+    color: green !important;
+    border-color: green !important;
+}
+
+.table{
+    width: 90%;
+    margin-inline: auto;
+}
+
+.ii{
+    cursor: pointer;
+}
+/*^ end form */

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--^ link bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <!--^ link fontawesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <!--^ link icon -->
+    <link rel="icon" type="image/x-icon" href="./images/bookmark.png" />
+    <!--^ link google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&family=Pacifico&family=Righteous&display=swap"
+      rel="stylesheet"
+    />
+    <!--^ link css  -->
+    <link rel="stylesheet" href="./css/style.css" />
+    <title>Book Mark</title>
+  </head>
+  <body>
+    <header class="mt-5 text-center fs-4 fw-bold">
+      <h1>Bookmarker</h1>
+    </header>
+    <hr class="dotted-line" />
+    <main>
+      <div class="container mt-3">
+        <div class="row row-cols-1">
+          <div class="box">
+            <div class="d-flex justify-content-center header">
+              <i class="fa-solid fa-bookmark"></i>
+              <h3 class="d-inline">Bookmark your favorite sites</h3>
+              <i class="fa-solid fa-bookmark"></i>
+            </div>
+            <div class="mb-3 mt-5">
+              <i class="fa-solid fa-book-bookmark"></i>
+              <label for="text" class="form-label"> Site Name</label>
+              <input 
+                type="text"
+                class="form-control"
+                id="text"
+                placeholder="Bookmarker Name"
+              />
+                <p class="text-danger d-none" id="site-name-error" oninput="show()">Site name must contain at least 3 characters</p>
+
+            </div>
+            <div class="mb-3 mt-2">
+              <i class="fa-solid fa-link"></i>
+              <label for="Site-URL" class="form-label"> Site URL</label>
+              <input
+                type="text"
+                class="form-control"
+                id="Site-URL"
+                placeholder="Website URL"
+              />
+              <p class="text-danger d-none" id="site-url-error" oninput="show()">Site URL must be a valid one , start with https:// or http:// and end with .com</p>
+            </div>
+            <button
+              id="Submit-Btn"
+              onclick="AddBookMark()"
+              class="btn btn-danger px-5 d-block mx-auto"
+            >
+              submit
+            </button>
+            <div
+              class="modal d-none justify-content-center align-items-center"
+              tabindex="-1"
+              id="errormodal"
+            >
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-body">
+                    <div class="divv d-flex justify-content-between">
+                      <div class="i">
+                        <i class="fs-4 fa-solid fa-circle text-danger"></i>
+                        <i class="fs-4 fa-solid fa-circle text-warning"></i>
+                        <i class="fs-4 fa-solid fa-circle text-success"></i>
+                      </div>
+                      <div class="ii">
+                        <i
+                          data-bs-dismiss="modal"
+                          id="errorModalClose"
+                          onclick="Delete()"
+                          class="fa-solid fa-xmark"
+                        ></i>
+                      </div>
+                    </div>
+                    <div class="div">
+                      <p class="fs-4 my-3 fw-bold">
+                        Site Name or Url is not valid, Please follow the rules
+                        below :
+                      </p>
+                      <p>
+                        <i
+                          class="fs-5 text-danger fa-solid fa-circle-arrow-right"
+                        ></i>
+                        Site name must contain at least 3 characters
+                      </p>
+                      <p>
+                        <i
+                          class="fs-5 text-danger fa-solid fa-circle-arrow-right"
+                        ></i>
+                        Site URL must be a valid one
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr class="dotted-line" />
+      <table class="table text-center">
+        <thead>
+          <tr>
+            <th scope="col">index</th>
+            <th scope="col">Website Name</th>
+            <th scope="col">Visit</th>
+            <th scope="col">Delete</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </main>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="./js/BoookMark.js"></script>
+  </body>
+</html>
